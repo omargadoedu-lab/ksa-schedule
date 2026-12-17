@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نادي الأفلام · أكاديمية مونجلش الدولية</title>
+<meta name="description" content="مواعيد نادي الأفلام للأطفال والرجال والنساء في أكاديمية مونجلش الدولية - جدة. تتحدث تلقائياً.">
+<link rel="icon" href="assets/seal.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#165E84;--navy:#0F3F5B;--ink:#0F1E29;--orange:#F47D21;--orange2:#FF904A;--sky:#E6F1F9;--bg:#F6F8FB;--kids:#F47D21;--men:#165E84;--women:#8B5CF6;--ok:#1E8E5A;--bad:#E5484D;--line:#0F3F5B}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Tajawal,"Segoe UI",Tahoma,sans-serif;color:var(--ink);background:
+ radial-gradient(circle at 12% 8%,#ffe3c8 0,transparent 34%),radial-gradient(circle at 92% 18%,#cfe6f6 0,transparent 36%),radial-gradient(circle at 50% 100%,#dfe9ff 0,transparent 40%),var(--bg);min-height:100vh;overflow-x:hidden}
+.film{position:fixed;left:0;right:0;height:26px;background:repeating-linear-gradient(90deg,var(--navy) 0 18px,transparent 18px 30px);opacity:.09;z-index:0;pointer-events:none}.film.t{top:0}.film.b{bottom:0}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:18px 16px 40px}
+h1,h2,h3,.lal{font-family:Lalezar,Tajawal,sans-serif;font-weight:400;letter-spacing:.2px}
+/* cartoon primitives */
+.sticker{background:#fff;border:3px solid var(--line);border-radius:26px;box-shadow:6px 6px 0 var(--line)}
+.btn{font:inherit;font-weight:800;border:3px solid var(--line);border-radius:999px;padding:9px 20px;background:#fff;color:var(--navy);cursor:pointer;box-shadow:4px 4px 0 var(--line);transition:.12s}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--line)}
+.btn.on{background:var(--orange);color:#fff}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{height:62px;padding:8px 16px;display:flex;align-items:center}.logo img{height:100%;width:auto}
+.live{display:flex;align-items:center;gap:8px;padding:8px 16px;font-weight:800;font-size:14px}
+.dot{width:12px;height:12px;border-radius:50%;background:#bbb;border:2px solid var(--line)}
+.live.ok .dot{background:#2ECC71;animation:pulse 1.4s infinite}.live.off .dot{background:#F5A623}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(46,204,113,.7)}100%{box-shadow:0 0 0 12px rgba(46,204,113,0)}}
+/* hero */
+.hero{position:relative;margin-top:18px;padding:26px 28px;display:grid;grid-template-columns:1.25fr 1fr;gap:10px;align-items:center;background:linear-gradient(125deg,#0F5B84 0%,#1f7bab 62%,#3a97cc 100%);color:#fff;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 30%,rgba(255,255,255,.22) 0,transparent 40%),repeating-linear-gradient(45deg,rgba(255,255,255,.05) 0 14px,transparent 14px 28px)}
+.hero>*{position:relative}
+.hero h1{font-size:clamp(40px,7vw,76px);line-height:1;margin:0;text-shadow:4px 4px 0 var(--navy)}
+.hero p{font-size:clamp(16px,2.4vw,22px);margin:10px 0 16px;font-weight:700;opacity:.97}
+.bubble{display:inline-block;background:#fff;color:var(--navy);padding:10px 18px;border:3px solid var(--line);border-radius:22px 22px 4px 22px;font-weight:800;box-shadow:4px 4px 0 var(--line);position:relative;font-size:clamp(14px,2vw,18px)}
+.hero .chars{display:flex;justify-content:center;align-items:flex-end;position:relative}
+.hero .fam{width:min(100%,340px);filter:drop-shadow(5px 6px 0 rgba(15,63,91,.55));animation:float 3.4s ease-in-out infinite}
+.hero .mas{position:absolute;left:-4px;bottom:-6px;width:150px;border:3px solid var(--line);border-radius:22px;background:#fff;box-shadow:4px 4px 0 var(--line);transform:rotate(-5deg)}
+@keyframes float{50%{transform:translateY(-10px)}}
+.pop{position:absolute;font-size:34px;animation:float 3s ease-in-out infinite}
+/* next */
+.next{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.nx{padding:14px 16px;display:flex;gap:12px;align-items:center;position:relative;overflow:hidden}
+.nx .av{width:62px;height:62px;border-radius:50%;border:3px solid var(--line);object-fit:cover;object-position:top;flex:none;background:#fff}
+.nx small{display:block;font-weight:700;color:#5b6b78}
+.nx b{font-size:20px;color:var(--navy);display:block;line-height:1.25}
+.nx .cd{display:inline-block;margin-top:4px;padding:2px 12px;border:2px solid var(--line);border-radius:999px;font-weight:800;font-size:13px;background:var(--c);color:#fff}
+.nx.run{animation:wig 1.1s infinite}.nx.run .cd{background:var(--ok)}
+@keyframes wig{0%,100%{transform:rotate(0)}25%{transform:rotate(-1deg)}75%{transform:rotate(1deg)}}
+/* tabs */
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 14px;align-items:center}
+.tabs h2{margin:0 0 0 auto;font-size:30px;color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{overflow:hidden;display:flex;flex-direction:column;transition:.15s}
+.card:hover{transform:translateY(-4px) rotate(-.4deg)}
+.card.hide{display:none}
+.clap{height:26px;background:repeating-linear-gradient(-45deg,#111 0 16px,#fff 16px 32px);border-bottom:3px solid var(--line)}
+.ch{padding:16px 18px 12px;display:flex;align-items:center;gap:14px;background:var(--c);color:#fff;position:relative}
+.ch img{width:92px;height:92px;border-radius:50%;object-fit:cover;object-position:top;border:3px solid var(--line);background:#fff;box-shadow:3px 3px 0 var(--line);animation:float 3.6s ease-in-out infinite}
+.ch h3{margin:0;font-size:30px;line-height:1.05;text-shadow:3px 3px 0 rgba(0,0,0,.28)}
+.ch span{font-weight:700;font-size:14px;opacity:.95}
+.days{padding:10px 14px 16px;display:flex;flex-direction:column;gap:9px}
+.day{display:flex;gap:10px;align-items:stretch;border:3px solid var(--line);border-radius:18px;overflow:hidden;background:#fff}
+.day.today{box-shadow:0 0 0 4px var(--orange2),4px 4px 0 var(--line)}
+.dn{background:var(--navy);color:#fff;min-width:86px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px;font-family:Lalezar,Tajawal;font-size:20px;line-height:1.1}
+.dn small{font-family:Tajawal;font-size:11px;opacity:.85;font-weight:700}
+.today .dn{background:var(--orange)}
+.tm{flex:1;padding:7px 10px;display:flex;flex-direction:column;gap:5px;justify-content:center}
+.slot{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tl{direction:ltr;unicode-bidi:isolate;display:inline-block}.t{font-weight:800;font-size:17px;color:var(--navy)}
+.lv{font-size:11.5px;font-weight:700;color:#4b5d6b;background:var(--sky);border-radius:99px;padding:1px 9px}
+.empty{padding:20px;text-align:center;font-weight:700;color:#5b6b78}
+/* notices */
+.notes{margin-top:26px;padding:16px 20px;background:#FFF6E8}
+.notes h2{margin:0 0 8px;font-size:28px;color:var(--navy)}
+.nt{display:flex;gap:10px;align-items:center;padding:8px 12px;border:2px dashed var(--line);border-radius:14px;background:#fff;margin-top:8px;font-weight:700}
+.nt i{font-style:normal;font-size:22px}
+/* footer */
+.foot{margin-top:30px;padding:20px;display:flex;gap:22px;align-items:center;justify-content:center;flex-wrap:wrap;background:#fff}
+.foot img{height:66px;width:auto;object-fit:contain}
+.foot .qr{height:92px;border:3px solid var(--line);border-radius:14px;box-shadow:3px 3px 0 var(--line)}
+.foot .sep{width:3px;height:56px;background:var(--line);border-radius:3px;opacity:.25}
+.fine{text-align:center;color:#5b6b78;font-weight:700;margin-top:14px;font-size:13.5px}
+@media(max-width:900px){.grid,.next{grid-template-columns:1fr}.hero{grid-template-columns:1fr;text-align:center}.hero .mas{left:6px;width:110px}.hero .chars{margin-top:8px}.logo{height:52px}}
+</style>
+</head>
+<body>
+<div class="film t"></div><div class="film b"></div>
+<div class="wrap">
+ <div class="top">
+  <div class="sticker logo"><img src="assets/logo.png" alt="Monglish International Academy"></div>
+  <div class="sticker live off" id="live"><span class="dot"></span><span id="liveT">جاري التحميل…</span></div>
+ </div>
+
+ <section class="sticker hero">
+  <div>
+   <h1>🎬 نادي الأفلام</h1>
+   <p>مواعيد حصص السينما الأسبوعية لكل الأحبة: الأطفال، الرجال، والنساء — وتتحدث لحظة بلحظة!</p>
+   <span class="bubble">حيّاكم الله! وش الموعد الجاي؟ شوفوه تحت 👇</span>
+  </div>
+  <div class="chars">
+   <span class="pop" style="top:-6px;right:6px">🍿</span><span class="pop" style="top:60px;left:8px;animation-delay:.8s">⭐</span><span class="pop" style="bottom:10px;right:0;animation-delay:1.4s">🎞️</span>
+   <img class="fam" src="assets/family.webp" alt="عائلة مونجلش">
+   <img class="mas" src="assets/mascot.jpg" alt="مونجلش">
+  </div>
+ </section>
+
+ <section class="next" id="next"></section>
+
+ <div class="tabs">
+  <h2>مواعيد الأسبوع</h2>
+  <button class="btn on" data-f="all">الكل</button>
+  <button class="btn" data-f="kids">👧 الأطفال</button>
+  <button class="btn" data-f="men">🧔 الرجال</button>
+  <button class="btn" data-f="women">🧕 النساء</button>
+ </div>
+ <section class="grid" id="grid"></section>
+
+ <section class="sticker notes" id="notes" style="display:none"><h2>📣 تنبيهات</h2><div id="ntl"></div></section>
+
+ <section class="sticker foot">
+  <img src="assets/seal.jpg" alt="الاعتماد" style="border-radius:50%;height:84px">
+  <span class="sep"></span>
+  <img src="assets/tvtc.jpg" alt="المؤسسة العامة للتدريب التقني والمهني">
+  <span class="sep"></span>
+  <img src="assets/nelc.png" alt="المركز الوطني للتعليم الإلكتروني">
+  <span class="sep"></span>
+  <img class="qr" src="assets/qr.jpg" alt="QR">
+ </section>
+ <div class="fine">أكاديمية مونجلش الدولية · جدة · Your Way To Fluency<br><span id="upd"></span></div>
+</div>
+
+<script>
+const SHEET="1ktGM97FA6m46dXX8ym5GFNbAfV1pc80jMyPgIqR6ikU";
+const FALLBACK=[["2026-12-19","Starters 1B","18:00","19:00"],["2026-12-20","A1.1M","07:00","08:00"],["2026-12-20","A2.2M","06:00","07:00"],["2026-12-20","B1.1L","05:00","06:00"],["2026-12-20","Foundation 1A","04:00","05:00"],["2026-12-20","Foundation 1B","04:00","05:00"],["2026-12-20","Foundation 3A","04:00","05:00"],["2026-12-20","Pre A1.2L","20:00","21:00"],["2026-12-21","A1.1L","07:00","08:00"],["2026-12-21","A2.1M","06:00","07:00"],["2026-12-21","B1.2M","08:00","09:00"],["2026-12-21","Movers 2A","04:00","05:00"],["2026-12-21","Pre A1-1M","09:00","10:00"],["2026-12-21","Starters 2A","04:00","05:00"],["2026-12-22","Starters 1B","18:00","19:00"],["2026-12-23","A1.1M","07:00","08:00"],["2026-12-23","A2.2M","06:00","07:00"],["2026-12-23","B1.1L","05:00","06:00"],["2026-12-23","Foundation 1A","04:00","05:00"],["2026-12-23","Foundation 1B","04:00","05:00"],["2026-12-23","Foundation 3A","04:00","05:00"],["2026-12-23","Pre A1.2L","20:00","21:00"],["2026-12-24","A1.1L","07:00","08:00"],["2026-12-24","A2.1M","06:00","07:00"],["2026-12-24","B1.2M","08:00","09:00"],["2026-12-24","Movers 2A","04:00","05:00"],["2026-12-24","Pre A1-1M","09:00","10:00"],["2026-12-26","Starters 1B","18:00","19:00"],["2026-12-27","A1.1M","07:00","08:00"],["2026-12-27","A2.2M","06:00","07:00"],["2026-12-27","Foundation 1A","04:00","05:00"],["2026-12-27","Foundation 1B","04:00","05:00"],["2026-12-27","Pre A1.2L","20:00","21:00"],["2026-12-28","A1.1L","07:00","08:00"],["2026-12-28","A2.1M","06:00","07:00"],["2026-12-28","B1.2M","08:00","09:00"],["2026-12-28","Movers 2A","04:00","05:00"],["2026-12-28","Pre A1-1M","09:00","10:00"],["2026-12-30","A1.1M","07:00","08:00"],["2026-12-30","A2.2M","06:00","07:00"],["2026-12-30","Foundation 1A","04:00","05:00"],["2026-12-30","Foundation 1B","04:00","05:00"],["2026-12-30","Pre A1.2L","20:00","21:00"],["2026-12-31","A1.1L","07:00","08:00"],["2026-12-31","A2.1M","06:00","07:00"],["2026-12-31","B1.2M","08:00","09:00"],["2026-12-31","Movers 2A","04:00","05:00"],["2026-12-31","Pre A1-1M","09:00","10:00"],["2027-01-06","A1.1M","07:00","08:00"],["2027-01-06","A2.2M","06:00","07:00"],["2027-01-06","Foundation 1B","04:00","05:00"],["2027-01-06","Pre A1.2L","20:00","21:00"],["2027-01-07","A1.1L","07:00","08:00"],["2027-01-07","A2.1M","06:00","07:00"],["2027-01-07","Movers 2A","04:00","05:00"],["2027-01-07","Pre A1-1M","09:00","10:00"],["2027-01-10","A1.1M","07:00","08:00"],["2027-01-10","A2.2M","06:00","07:00"],["2027-01-10","Foundation 1B","04:00","05:00"],["2027-01-10","Pre A1.2L","20:00","21:00"],["2027-01-11","A1.1L","07:00","08:00"],["2027-01-11","A2.1M","06:00","07:00"],["2027-01-11","Movers 2A","04:00","05:00"],["2027-01-11","Pre A1-1M","09:00","10:00"],["2027-01-13","A1.1M","07:00","08:00"],["2027-01-13","A2.2M","06:00","07:00"],["2027-01-13","Foundation 1B","04:00","05:00"],["2027-01-13","Pre A1.2L","20:00","21:00"],["2027-01-14","A2.1M","06:00","07:00"],["2027-01-14","Movers 2A","04:00","05:00"],["2027-01-17","Foundation 1B","04:00","05:00"],["2027-01-18","Movers 2A","04:00","05:00"]];
+const AUD=[{k:"kids",n:"الأطفال",t:"نادي الأفلام للأطفال",c:"#F47D21",img:"assets/kids.jpg",e:"👧"},{k:"men",n:"الرجال",t:"نادي الأفلام للرجال",c:"#165E84",img:"assets/men.jpg",e:"🧔"},{k:"women",n:"النساء",t:"نادي الأفلام للنساء",c:"#8B5CF6",img:"assets/women.jpg",e:"🧕"}];
+const DAYS=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"],ORDER=[6,0,1,2,3,4,5].filter(d=>d!==5);
+const SHORT={6:"السبت",0:"الأحد",1:"الاثنين",2:"الثلاثاء",3:"الأربعاء",4:"الخميس"};
+let DATA=FALLBACK.map(r=>({d:r[0],g:r[1],f:r[2],t:r[3],s:""})),FILTER="all",SYNC=null,LIVE=false;
+const p2=n=>String(n).padStart(2,"0");
+const hr=s=>{const m=/(\d+):(\d+)/.exec(s||"");if(!m)return NaN;let h=+m[1];if(h<12)h+=12;return h+(+m[2])/60};
+const fmtT=h=>{const x=Math.floor(h+1e-6),m=Math.round((h-x)*60),h12=x>12?x-12:x;return h12+":"+p2(m)};
+const range=(f,t)=>'<bdi class="tl">'+fmtT(hr(f))+"–"+fmtT(hr(t))+" م</bdi>";
+function nowRuh(){const p=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Riyadh",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date()),g=k=>p.find(x=>x.type===k).value;return{d:g("year")+"-"+g("month")+"-"+g("day"),h:+g("hour")+(+g("minute"))/60}}
+const addD=(d,n)=>{const x=new Date(d+"T00:00:00Z");x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)};
+const dowOf=d=>(new Date(d+"T00:00:00Z").getUTCDay()+6)%7; // Mon=0..Sun=6
+const dayName=d=>["الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت","الأحد"][dowOf(d)];
+const nm=g=>String(g||"").replace(/^"|"$/g,"").trim();
+function aud(g){const n=nm(g);if(/^(foundation|starters|movers|flyers|power)/i.test(n))return"kids";return(/L$/i.test(n)||/\.L\d$/i.test(n))?"women":"men"}
+function load(){
+ const cb="__cb"+Date.now();let done=false;
+ const url=q=>"https://docs.google.com/spreadsheets/d/"+SHEET+"/gviz/tq?tqx=responseHandler:"+cb+"&headers=1&sheet="+q.sheet+"&tq="+encodeURIComponent(q.tq)+"&_="+Date.now();
+ const jsonp=q=>new Promise((ok,no)=>{const f="__cb"+Math.random().toString(36).slice(2);window[f]=r=>{cleanup();ok(r)};const s=document.createElement("script");const cleanup=()=>{delete window[f];s.remove()};s.onerror=()=>{cleanup();no(new Error("net"))};s.src="https://docs.google.com/spreadsheets/d/"+SHEET+"/gviz/tq?tqx=responseHandler:"+f+"&headers=1&sheet="+q.sheet+"&tq="+encodeURIComponent(q.tq)+"&_="+Date.now();document.head.appendChild(s);setTimeout(()=>{if(window[f]){cleanup();no(new Error("timeout"))}},12000)});
+ const cell=(c)=>{if(!c)return"";const v=c.v;if(Array.isArray(v))return v[0]+":"+p2(v[1]||0);if(typeof v==="string"){const m=/^Date\((\d+),(\d+),(\d+)(?:,(\d+),(\d+))?/.exec(v);if(m){return m[4]!=null?m[4]+":"+p2(m[5]):m[1]+"-"+p2(+m[2]+1)+"-"+p2(m[3])}return v}if(v==null)return c.f||"";return String(c.f||v)};
+ return Promise.all([jsonp({sheet:"Sessions",tq:"select A,C,D,J,K,L where D='Movie'"}),jsonp({sheet:"State",tq:"select B limit 1"}).catch(()=>null)]).then(([a,b])=>{
+  const rows=(a.table.rows||[]).map(r=>({d:cell(r.c[0]).slice(0,10),g:cell(r.c[1]),f:cell(r.c[3]),t:cell(r.c[4]),s:cell(r.c[5])})).filter(r=>/^\d{4}-\d\d-\d\d$/.test(r.d)&&!isNaN(hr(r.f)));
+  if(!rows.length)throw new Error("empty");DATA=rows;LIVE=true;
+  try{const v=b&&b.table.rows[0]&&b.table.rows[0].c[0]&&b.table.rows[0].c[0].v;if(v){const t=Date.parse(String(v));if(!isNaN(t))SYNC=t}}catch{}
+ }).catch(()=>{LIVE=false});
+}
+function build(){
+ const now=nowRuh(),end=addD(now.d,14),norm=r=>!/holiday|postpone|إجاز|تأجل/i.test(r.s||"");
+ const up=DATA.filter(r=>r.d>=now.d&&r.d<end&&dowOf(r.d)!==4);
+ const res={};
+ AUD.forEach(a=>{
+  const mine=up.filter(r=>aud(r.g)===a.k&&norm(r)),m=new Map;
+  mine.forEach(r=>{const k=dowOf(r.d)+"|"+r.f+"|"+r.t,o=m.get(k)||{dow:dowOf(r.d),f:r.f,t:r.t,g:new Set};o.g.add(nm(r.g));m.set(k,o)});
+  const slots=[...m.values()].sort((x,y)=>(((x.dow+2)%7)-((y.dow+2)%7))||hr(x.f)-hr(y.f));
+  // next
+  const fut=DATA.filter(r=>aud(r.g)===a.k&&norm(r)&&r.d>=now.d).map(r=>({...r,st:hr(r.f),en:hr(r.t)})).filter(r=>r.d>now.d||r.en>now.h).sort((x,y)=>x.d<y.d?-1:x.d>y.d?1:x.st-y.st);
+  res[a.k]={slots,next:fut[0]||null};
+ });
+ return{now,res,notes:DATA.filter(r=>r.d>=now.d&&r.d<=addD(now.d,10)&&!norm(r)&&dowOf(r.d)!==4).sort((x,y)=>x.d<y.d?-1:1)};
+}
+function cdText(r,now){
+ if(r.d===now.d){if(now.h>=r.st&&now.h<r.en)return{t:"شغّالة الحين! 🔥",run:true};const mins=Math.round((r.st-now.h)*60);if(mins<=60)return{t:"بعد "+mins+" دقيقة ⏰"};const h=Math.floor(mins/60),m=mins%60;return{t:"اليوم بعد "+h+" ساعة"+(m?" و"+m+" دقيقة":"")}}
+ if(r.d===addD(now.d,1))return{t:"بكرة "+dayName(r.d)};
+ return{t:"يوم "+dayName(r.d)}}
+function render(){
+ const B=build(),now=B.now;
+ document.getElementById("next").innerHTML=AUD.map(a=>{const n=B.res[a.k].next;if(!n)return`<div class="sticker nx" style="--c:${a.c}"><img class="av" src="${a.img}" alt=""><div><small>${a.n}</small><b>ما فيه حصة جاية</b></div></div>`;const c=cdText(n,now);return`<div class="sticker nx ${c.run?"run":""}" style="--c:${a.c}"><img class="av" src="${a.img}" alt=""><div><small>الحصة الجاية · ${a.n}</small><b>${range(n.f,n.t)}</b><span class="cd">${c.t}</span></div></div>`}).join("");
+ document.getElementById("grid").innerHTML=AUD.map(a=>{const sl=B.res[a.k].slots,by={};sl.forEach(s=>(by[s.dow]=by[s.dow]||[]).push(s));
+  const days=[5,6,0,1,2,3].filter(d=>by[d]).map(d=>{const isT=dowOf(now.d)===d;return`<div class="day ${isT?"today":""}"><div class="dn">${["الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت","الأحد"][d]}${isT?"<small>اليوم 👋</small>":""}</div><div class="tm">${by[d].map(s=>`<div class="slot"><span class="t">${range(s.f,s.t)}</span>${[...s.g].map(g=>`<span class="lv">${g}</span>`).join("")}</div>`).join("")}</div></div>`}).join("");
+  return`<article class="sticker card ${FILTER!=="all"&&FILTER!==a.k?"hide":""}" style="--c:${a.c}"><div class="clap"></div><div class="ch"><img src="${a.img}" alt=""><div><h3>${a.t}</h3><span>${sl.length} مواعيد في الأسبوع</span></div></div><div class="days">${days||'<div class="empty">ما فيه حصص قريبة 🎈</div>'}</div></article>`}).join("");
+ const nt=document.getElementById("notes");
+ if(B.notes.length){nt.style.display="";document.getElementById("ntl").innerHTML=B.notes.map(r=>{const a=AUD.find(x=>x.k===aud(r.g)),post=/postpone|تأجل/i.test(r.s);return`<div class="nt"><i>${post?"⏳":"🏖️"}</i><span>${post?"حصة تأجلت":"إجازة"} · ${a.n} · ${nm(r.g)} · ${dayName(r.d)} ${r.d.slice(5).replace("-","/")} · ${range(r.f,r.t)}</span></div>`}).join("")}else nt.style.display="none";
+ const lv=document.getElementById("live");lv.className="sticker live "+(LIVE?"ok":"off");
+ document.getElementById("liveT").textContent=LIVE?"مباشر · البيانات محدّثة":"نسخة محفوظة (تعذّر الاتصال)";
+ document.getElementById("upd").textContent=SYNC?"آخر مزامنة مع جدول الأكاديمية: "+new Date(SYNC).toLocaleString("ar-SA",{timeZone:"Asia/Riyadh",dateStyle:"medium",timeStyle:"short"}):"";
+}
+document.querySelectorAll(".tabs .btn").forEach(b=>b.onclick=()=>{FILTER=b.dataset.f;document.querySelectorAll(".tabs .btn").forEach(x=>x.classList.toggle("on",x===b));render()});
+async function tick(){await load();render()}
+render();tick();setInterval(tick,60000);setInterval(render,30000);
+</script>
+</body>
+</html>
