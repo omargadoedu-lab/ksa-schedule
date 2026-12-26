@@ -84,6 +84,16 @@ h1,h2,h3,.lal{font-family:Lalezar,Tajawal,sans-serif;font-weight:400;letter-spac
 .foot .sep{width:3px;height:56px;background:var(--line);border-radius:3px;opacity:.25}
 .fine{text-align:center;color:#5b6b78;font-weight:700;margin-top:14px;font-size:13.5px}
 @media(max-width:900px){.grid,.next{grid-template-columns:1fr}.hero{grid-template-columns:1fr;text-align:center}.hero .mas{left:6px;width:110px}.hero .chars{margin-top:8px}.logo{height:52px}}
+
+/* ticket */
+.tk{margin-top:26px;padding:18px 20px;background:#fff}
+.tk h2{margin:0 0 4px;font-size:30px;color:var(--navy)}
+.tkf{display:grid;grid-template-columns:repeat(3,1fr) auto;gap:12px;align-items:end;margin:12px 0}
+.tkf label{font-weight:800;font-size:13px;color:#4b5d6b;display:flex;flex-direction:column;gap:4px}
+.tkf input,.tkf select{font:inherit;font-weight:700;padding:10px 12px;border:3px solid var(--line);border-radius:14px;background:#fff;color:var(--navy);min-width:0}
+.tkb{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.tkc{width:100%;height:auto;border:3px solid var(--line);border-radius:18px;box-shadow:5px 5px 0 var(--line);background:#fff;display:block}
+@media(max-width:900px){.tkf{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -117,6 +127,20 @@ h1,h2,h3,.lal{font-family:Lalezar,Tajawal,sans-serif;font-weight:400;letter-spac
   <button class="btn" data-f="women">🧕 النساء</button>
  </div>
  <section class="grid" id="grid"></section>
+
+
+ <section class="sticker tk" id="tk">
+  <h2>🎟️ تذكرتك المجانية</h2>
+  <div class="fine" style="text-align:right;margin:0">اكتب اسم الطالب واختر فصله — الموعد ونوع النادي (أطفال / رجال / نساء) يتحددوا تلقائياً من جدول الأكاديمية.</div>
+  <div class="tkf">
+   <label>اسم الطالب<input id="tkN" placeholder="مثال: أحمد باقتيبيه" autocomplete="off"></label>
+   <label>الفصل / المجموعة<select id="tkG"></select></label>
+   <label>الموعد<select id="tkD"></select></label>
+   <label>النوع<select id="tkA"><option value="auto">تلقائي من الفصل</option><option value="kids">👧 أطفال</option><option value="men">🧔 رجال</option><option value="women">🧕 نساء</option></select></label>
+  </div>
+  <canvas id="tkC" class="tkc" width="1672" height="941"></canvas>
+  <div class="tkb"><button class="btn on" id="tkP">⬇ حفظ كصورة PNG</button><button class="btn" id="tkF">⬇ حفظ كملف PDF</button></div>
+ </section>
 
  <section class="sticker notes" id="notes" style="display:none"><h2>📣 تنبيهات</h2><div id="ntl"></div></section>
 
@@ -191,8 +215,123 @@ function render(){
  document.getElementById("upd").textContent=SYNC?"آخر مزامنة مع جدول الأكاديمية: "+new Date(SYNC).toLocaleString("ar-SA",{timeZone:"Asia/Riyadh",dateStyle:"medium",timeStyle:"short"}):"";
 }
 document.querySelectorAll(".tabs .btn").forEach(b=>b.onclick=()=>{FILTER=b.dataset.f;document.querySelectorAll(".tabs .btn").forEach(x=>x.classList.toggle("on",x===b));render()});
-async function tick(){await load();render()}
-render();tick();setInterval(tick,60000);setInterval(render,30000);
+
+/* ---- ticket ---- */
+const AMAP={kids:{c:"#F47D21",c2:"#165E84",img:"assets/kids.jpg",ar:"أطفال",en:"Kids"},men:{c:"#165E84",c2:"#F47D21",img:"assets/men.jpg",ar:"رجال",en:"Men"},women:{c:"#8B5CF6",c2:"#165E84",img:"assets/women.jpg",ar:"نساء",en:"Women"}};
+const IMGS={};const ld=src=>IMGS[src]||(IMGS[src]=new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src}));
+const MON=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+const arD=d=>{const[y,m,x]=d.split("-").map(Number);return dayName(d)+" "+x+" "+MON[m-1]+" "+y};
+const en12=h=>{const x=Math.floor(h+1e-6),m=Math.round((h-x)*60),h12=x>12?x-12:x;return h12+":"+p2(m)};
+function tkSessions(){const now=nowRuh();return DATA.filter(r=>r.d>=now.d&&!/holiday|postpone|إجاز|تأجل/i.test(r.s||"")&&(r.d>now.d||hr(r.t)>now.h)).sort((x,y)=>x.d<y.d?-1:x.d>y.d?1:hr(x.f)-hr(y.f))}
+function tkFill(){
+ const gs=[...new Set(tkSessions().map(r=>nm(r.g)))].sort(),G=document.getElementById("tkG"),cur=G.value;
+ G.innerHTML=gs.map(g=>`<option>${g}</option>`).join("");if(gs.includes(cur))G.value=cur;
+ const D=document.getElementById("tkD"),pd=D.value,list=tkSessions().filter(r=>nm(r.g)===G.value);
+ D.innerHTML=list.length?list.map((r,i)=>`<option value="${i}">${arD(r.d)} · ${fmtT(hr(r.f))}–${fmtT(hr(r.t))} م</option>`).join(""):'<option value="-1">ما فيه موعد قريب</option>';
+ if(pd&&D.querySelector(`option[value="${pd}"]`)&&D.dataset.g===G.value)D.value=pd;D.dataset.g=G.value;
+}
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+async function tkDraw(){
+ const cv=document.getElementById("tkC"),c=cv.getContext("2d"),W=cv.width,H=cv.height;
+ try{await Promise.all([document.fonts.load("800 60px Tajawal"),document.fonts.load("60px Lalezar")])}catch{}
+ const name=document.getElementById("tkN").value.trim()||"اسم الطالب",g=document.getElementById("tkG").value,
+  list=tkSessions().filter(r=>nm(r.g)===g),ses=list[+document.getElementById("tkD").value]||null,
+  av=document.getElementById("tkA").value,k=av==="auto"?aud(g):av,A=AMAP[k],
+  [logo,pic]=await Promise.all([ld("assets/logo.png"),ld(A.img)]);
+ c.clearRect(0,0,W,H);c.direction="rtl";c.textBaseline="middle";
+ // outer bg
+ c.fillStyle="#0F4C81";c.fillRect(0,0,W,H);
+ const SX=1330,X0=26,Y0=36,X1=W-26,Y1=H-36;
+ // ticket body path with notches
+ const body=()=>{c.beginPath();rr(c,X0,Y0,X1-X0,Y1-Y0,60)};
+ body();let gr=c.createLinearGradient(0,0,W,H);gr.addColorStop(0,"#FFFFFF");gr.addColorStop(1,"#DCEBFA");c.fillStyle=gr;c.fill();
+ c.save();body();c.clip();
+ // swooshes
+ c.fillStyle=A.c;c.beginPath();c.moveTo(X0,Y0);c.lineTo(X0+330,Y0);c.quadraticCurveTo(X0+120,Y0+70,X0,Y0+230);c.fill();
+ c.globalAlpha=.9;c.fillStyle=A.c2;c.beginPath();c.moveTo(X0,Y1);c.lineTo(X0+420,Y1);c.quadraticCurveTo(X0+170,Y1-60,X0,Y1-120);c.fill();c.globalAlpha=1;
+ c.fillStyle=A.c;c.beginPath();c.moveTo(SX,Y1);c.lineTo(SX-300,Y1);c.quadraticCurveTo(SX-120,Y1-70,SX,Y1-110);c.fill();
+ // film strip decoration
+ c.save();c.translate(1010,70);c.rotate(.42);c.fillStyle="rgba(22,94,132,.18)";c.fillRect(0,0,420,70);c.fillStyle="rgba(255,255,255,.7)";for(let i=0;i<14;i++){c.fillRect(8+i*30,8,16,12);c.fillRect(8+i*30,50,16,12)}c.restore();
+ c.restore();
+ // stub (right)
+ c.save();body();c.clip();c.fillStyle="#EEF5FD";c.fillRect(SX,0,W-SX,H);c.fillStyle=A.c;c.fillRect(SX,Y1-26,W-SX,26);c.restore();
+ // perforation
+ c.setLineDash([14,12]);c.lineWidth=4;c.strokeStyle="#0F3F5B";c.beginPath();c.moveTo(SX,Y0+20);c.lineTo(SX,Y1-20);c.stroke();c.setLineDash([]);
+ // notch circles
+ c.fillStyle="#0F4C81";[Y0,Y1].forEach(y=>{c.beginPath();c.arc(SX,y,26,0,7);c.fill()});
+ // border
+ body();c.lineWidth=6;c.strokeStyle="#fff";c.stroke();
+ // logo
+ const cx0=(SX+X0)/2+150;
+ if(logo){const lh=130,lw=lh*logo.width/logo.height;c.drawImage(logo,cx0-lw/2,44,lw,lh)}
+ const cx=(SX+X0)/2+150;
+ c.textAlign="center";
+ // avatar
+ const ax=X0+215,ay=470;
+ c.save();c.beginPath();c.arc(ax,ay,150,0,7);c.fillStyle="#fff";c.fill();c.lineWidth=12;c.strokeStyle=A.c;c.stroke();c.clip();if(pic)c.drawImage(pic,ax-150,ay-150,300,300*pic.height/pic.width);c.restore();
+ c.font="64px 'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif";c.fillText("🎬",ax-110,ay-160);c.fillText("🍿",ax+130,ay+140);
+ // student name
+ const fit=(t,f,max,w)=>{let s=max;do{c.font=f.replace("{s}",s);s-=2}while(c.measureText(t).width>w&&s>26)};
+ c.fillStyle="#0F1E29";fit(name,"800 {s}px Tajawal, sans-serif",92,640);c.fillText(name,cx,238);
+ c.fillStyle=A.c;c.fillRect(cx-90,288,180,6);
+ // title pill
+ const pw=720,ph=118,px=cx-pw/2,py=318;
+ rr(c,px,py,pw,ph,59);c.fillStyle="#0F3F5B";c.fill();c.lineWidth=7;c.strokeStyle=A.c;c.stroke();
+ c.fillStyle="#fff";c.font="68px Lalezar, Tajawal, sans-serif";c.fillText("نادي الأفلام",cx,py+42);c.font="800 40px Tajawal, sans-serif";c.fillText("Movie Club",cx,py+88);
+ // info box: group + time
+ const iy=468,ih=104,iw=720,ix=cx-iw/2;rr(c,ix,iy,iw,ih,34);c.fillStyle="#fff";c.fill();c.lineWidth=5;c.strokeStyle=A.c;c.stroke();
+ c.fillStyle="#4b5d6b";c.font="800 24px Tajawal, sans-serif";
+ c.textAlign="center";const lx=ix+iw*.27,rx=ix+iw*.73;
+ c.fillText("الفصل / المجموعة",lx,iy+26);c.fillText("الوقت",rx,iy+26);
+ c.fillStyle="#0F3F5B";c.font="800 38px Tajawal, sans-serif";c.direction="ltr";c.fillText(g,lx,iy+68);
+ const tm=ses?fmtT(hr(ses.f))+" – "+fmtT(hr(ses.t))+" PM":"—",te=ses?"مساءً":"";
+ c.direction="ltr";c.fillText(tm,rx,iy+58);if(te){c.font="700 24px Tajawal, sans-serif";c.direction="rtl";c.fillText(te,rx,iy+88)}
+ c.direction="rtl";c.strokeStyle="rgba(15,63,91,.35)";c.lineWidth=3;c.beginPath();c.moveTo(ix+iw/2,iy+16);c.lineTo(ix+iw/2,iy+ih-16);c.stroke();
+ // date bar
+ const dy=600,dh=88;rr(c,ix,dy,iw,dh,44);c.fillStyle="#0F3F5B";c.fill();
+ c.fillStyle="#fff";c.font="800 44px Tajawal, sans-serif";c.fillText(ses?arD(ses.d):"لا يوجد موعد قريب",cx,dy+44);
+ // audience + free
+ const fy=712;rr(c,ix,fy,iw,92,46);c.fillStyle="#fff";c.fill();c.lineWidth=5;c.strokeStyle=A.c;c.stroke();
+ rr(c,ix+iw*.46,fy,iw*.54,92,46);c.fillStyle=A.c;c.fill();
+ c.fillStyle="#fff";c.font="64px Lalezar, Tajawal, sans-serif";c.fillText("تذكرة مجانية",ix+iw*.73,fy+48);
+ c.fillStyle="#0F3F5B";c.font="800 30px Tajawal, sans-serif";c.fillText("بقيمة",ix+iw*.36,fy+46);c.fillText("150 ريال",ix+iw*.16,fy+46);const sw=c.measureText("150 ريال").width;c.strokeStyle="#E5484D";c.lineWidth=5;c.beginPath();c.moveTo(ix+iw*.16-sw/2-4,fy+58);c.lineTo(ix+iw*.16+sw/2+4,fy+34);c.stroke();
+ // free invitation pill
+ const vy=822;rr(c,ix,vy,iw,78,39);c.fillStyle="#0F3F5B";c.fill();c.lineWidth=5;c.strokeStyle=A.c;c.stroke();
+ c.fillStyle="#fff";c.font="46px Lalezar, Tajawal, sans-serif";c.fillText("دعوة مجانية",cx+175,vy+40);c.font="800 36px Tajawal, sans-serif";c.direction="ltr";c.fillText("Free Invitation",cx-170,vy+40);c.direction="rtl";c.fillRect(cx-2,vy+16,4,46);
+ // stub content
+ const sx=(SX+X1)/2;
+ if(logo){const lw=250,lh=lw*logo.height/logo.width;c.drawImage(logo,sx-lw/2,86,lw,lh)}
+ c.fillStyle="#165E84";c.font="800 38px Tajawal, sans-serif";c.fillText("📍 فرع جدة",sx,262);c.font="800 28px Tajawal, sans-serif";c.fillText("Jeddah Branch",sx,306);
+ c.save();c.beginPath();c.arc(sx,470,92,0,7);c.fillStyle="#fff";c.fill();c.lineWidth=8;c.strokeStyle=A.c;c.stroke();c.clip();if(pic)c.drawImage(pic,sx-92,378,184,184*pic.height/pic.width);c.restore();
+ c.fillStyle=A.c;rr(c,sx-110,586,220,64,32);c.fill();c.fillStyle="#fff";c.font="800 36px Tajawal, sans-serif";c.fillText(A.ar+" · "+A.en,sx,620);
+ c.fillStyle="#0F3F5B";c.font="44px Lalezar, Tajawal, sans-serif";c.fillText("نادي الأفلام",sx,692);c.font="800 30px Tajawal, sans-serif";c.fillText("Movie Club",sx,734);
+ // barcode from name+group+date
+ let h=2166136261;for(const ch of name+"|"+g+"|"+(ses?ses.d:""))h=Math.imul(h^ch.charCodeAt(0),16777619)>>>0;
+ c.fillStyle="#0F1E29";let bx=SX+52,r=h;while(bx<X1-52){r=(Math.imul(r,1103515245)+12345)>>>0;const w=3+(r>>>16)%3*3;c.fillRect(bx,780,w,88);bx+=w+3+(r>>>20)%4*2}
+}
+function dl(url,fn){const a=document.createElement("a");a.href=url;a.download=fn;document.body.appendChild(a);a.click();a.remove()}
+const tkFn=ext=>"ticket-"+(document.getElementById("tkN").value.trim().replace(/\s+/g,"-")||"student")+"."+ext;
+function tkPdf(){
+ const cv=document.getElementById("tkC"),jpg=atob(cv.toDataURL("image/jpeg",.95).split(",")[1]),W=cv.width,H=cv.height,pw=842,ph=Math.round(842*H/W);
+ const objs=[];const add=s=>{objs.push(s);return objs.length};
+ add("<< /Type /Catalog /Pages 2 0 R >>");add("<< /Type /Pages /Kids [3 0 R] /Count 1 >>");
+ add(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pw} ${ph}] /Resources << /XObject << /I 4 0 R >> >> /Contents 5 0 R >>`);
+ add({img:jpg,d:`<< /Type /XObject /Subtype /Image /Width ${W} /Height ${H} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpg.length} >>`});
+ const cs=`q ${pw} 0 0 ${ph} 0 0 cm /I Do Q`;add(`<< /Length ${cs.length} >>\nstream\n${cs}\nendstream`);
+ let out="%PDF-1.4\n",off=[];
+ objs.forEach((o,i)=>{off.push(out.length);out+=(i+1)+" 0 obj\n"+(typeof o==="string"?o:o.d+"\nstream\n"+o.img+"\nendstream")+"\nendobj\n"});
+ const xr=out.length;out+="xref\n0 "+(objs.length+1)+"\n0000000000 65535 f \n"+off.map(o=>String(o).padStart(10,"0")+" 00000 n \n").join("")+"trailer\n<< /Size "+(objs.length+1)+" /Root 1 0 R >>\nstartxref\n"+xr+"\n%%EOF";
+ const u=new Uint8Array(out.length);for(let i=0;i<out.length;i++)u[i]=out.charCodeAt(i)&255;
+ return URL.createObjectURL(new Blob([u],{type:"application/pdf"}));
+}
+function tkInit(){
+ ["tkN","tkG","tkD","tkA"].forEach(id=>document.getElementById(id).addEventListener("input",()=>{if(id==="tkG")document.getElementById("tkD").dataset.g="";tkFill();tkDraw()}));
+ document.getElementById("tkP").onclick=async()=>{await tkDraw();dl(document.getElementById("tkC").toDataURL("image/png"),tkFn("png"))};
+ document.getElementById("tkF").onclick=async()=>{await tkDraw();dl(tkPdf(),tkFn("pdf"))};
+ tkFill();tkDraw();document.fonts&&document.fonts.ready.then(tkDraw);
+}
+async function tick(){await load();render();tkFill();tkDraw()}
+render();tkInit();tick();setInterval(tick,60000);setInterval(render,30000);
 </script>
 </body>
 </html>
